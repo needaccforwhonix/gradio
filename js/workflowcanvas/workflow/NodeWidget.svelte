@@ -10,6 +10,7 @@
 	import { BaseTextbox } from "@gradio/textbox";
 	import { BaseStaticImage } from "@gradio/image";
 	import { BaseMarkdown } from "@gradio/markdown";
+	import { BaseModel3D } from "@gradio/model3d";
 	import DownloadIcon from "./icons/DownloadIcon.svelte";
 	import OpenLinkIcon from "./icons/OpenLinkIcon.svelte";
 	import ExpandIcon from "./icons/ExpandIcon.svelte";
@@ -214,8 +215,15 @@
 		image: "image/*",
 		audio: "audio/*",
 		video: "video/*",
-		model3d: ".glb,.gltf,.obj,.stl"
+		model3d: ".glb,.gltf,.obj,.stl,.ply,.splat"
 	};
+
+	function model3dPath(f: FileValue): string | undefined {
+		const exts = ACCEPT.model3d!.split(",");
+		return [f.name, f.url].find((s) =>
+			exts.some((ext) => s?.toLowerCase().endsWith(ext))
+		);
+	}
 
 	function clearFile() {
 		revoke_old_blob();
@@ -473,6 +481,26 @@
 					</div>
 				{:else if effectiveWidgetType === "video"}
 					<video class="widget-video" controls src={fileVal.url}></video>
+				{:else if effectiveWidgetType === "model3d" && model3dPath(fileVal)}
+					<!-- Orbit and zoom belong to the viewer, not the canvas. -->
+					<div
+						class="widget-gradio-wrap widget-model3d nowheel"
+						role="presentation"
+						onpointerdown={(e) => e.stopPropagation()}
+						onmousedown={(e) => e.stopPropagation()}
+					>
+						<BaseModel3D
+							value={{
+								url: fileVal.url,
+								orig_name: fileVal.name,
+								path: model3dPath(fileVal)!,
+								mime_type: fileVal.mime,
+								meta: { _type: "gradio.FileData" }
+							}}
+							show_label={false}
+							{i18n}
+						/>
+					</div>
 				{:else}
 					<div class="widget-file-info">
 						<span class="widget-file-name">{fileVal.name}</span>
@@ -635,7 +663,7 @@
 		--input-shadow-focus: 0 0 0 2px var(--accent-dim);
 		--input-placeholder-color: #4a4b58;
 		--body-text-color: #c8c9d2;
-		--font-sans: "JetBrains Mono", monospace;
+		--font-sans: var(--font-mono);
 		--line-sm: 1.4;
 		--spacing-sm: 4px;
 		--weight-semibold: 600;
@@ -650,7 +678,7 @@
 
 	.widget-gradio-wrap :global(textarea),
 	.widget-gradio-wrap :global(input) {
-		font-family: "JetBrains Mono", monospace !important;
+		font-family: var(--font-mono) !important;
 		font-size: 11px !important;
 		line-height: 1.4 !important;
 		background: #101118 !important;
@@ -776,7 +804,7 @@
 	}
 
 	.widget-text-display {
-		font-family: "JetBrains Mono", monospace;
+		font-family: var(--font-mono);
 		font-size: 11px;
 		line-height: 1.4;
 		padding: 8px 10px;
@@ -793,7 +821,7 @@
 
 	.widget-number {
 		width: 100%;
-		font-family: "JetBrains Mono", monospace;
+		font-family: var(--font-mono);
 		font-size: 12px;
 		border: 1px solid #1e1f2a;
 		border-radius: 6px;
@@ -867,7 +895,7 @@
 	}
 
 	.widget-checkbox-label {
-		font-family: "JetBrains Mono", monospace;
+		font-family: var(--font-mono);
 		font-size: 11px;
 		color: #8b8d98;
 	}
@@ -877,7 +905,7 @@
 	}
 
 	.widget-file-name {
-		font-family: "JetBrains Mono", monospace;
+		font-family: var(--font-mono);
 		font-size: 10.5px;
 		color: #8b8d98;
 		word-break: break-all;
@@ -942,9 +970,8 @@
 		border-radius: 5px;
 		background: #191a23;
 		color: #a8aab6;
-		font-family: "Manrope", sans-serif;
 		font-size: 10.5px;
-		font-weight: 600;
+		font-weight: var(--weight-semibold);
 		line-height: 1;
 		cursor: pointer;
 		transition:
@@ -989,7 +1016,7 @@
 	}
 
 	.widget-placeholder {
-		font-family: "JetBrains Mono", monospace;
+		font-family: var(--font-mono);
 		font-size: 10px;
 		color: #2e2f3d;
 		text-align: center;
@@ -1035,6 +1062,12 @@
 		max-height: 100px;
 		object-fit: contain;
 		border-radius: 5px;
+	}
+
+	.widget-model3d {
+		height: 180px;
+		overflow: hidden;
+		border-radius: 6px;
 	}
 
 	.widget-preview-actions {
@@ -1212,7 +1245,7 @@
 	.widget-markdown :global(h3),
 	.widget-markdown :global(h4) {
 		margin: 0.8em 0 0.4em;
-		font-weight: 700;
+		font-weight: var(--weight-semibold);
 		line-height: 1.3;
 		color: #e6e7ec;
 	}
@@ -1243,7 +1276,7 @@
 	}
 
 	.widget-markdown :global(code) {
-		font-family: "JetBrains Mono", monospace;
+		font-family: var(--font-mono);
 		font-size: 0.9em;
 		background: #1a1b25;
 		border-radius: 4px;

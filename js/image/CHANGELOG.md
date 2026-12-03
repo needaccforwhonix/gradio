@@ -1,5 +1,26 @@
 # @gradio/image
 
+## 0.28.7
+
+### Fixes
+
+- [#14106](https://github.com/gradio-app/gradio/pull/14106) [`2f710e5`](https://github.com/gradio-app/gradio/commit/2f710e59e7608cfbe13717f63a234a9cb4d9ea84) - Fix dropping an image onto an existing Image clearing it instead of replacing it.  Thanks @hysts!
+
+### Dependency updates
+
+- @gradio/client@2.9.0
+- @gradio/upload@0.19.2
+
+## 0.28.6
+
+### Fixes
+
+- [#14027](https://github.com/gradio-app/gradio/pull/14027) [`f3bab14`](https://github.com/gradio-app/gradio/commit/f3bab14e9d5a46bb22866a3a9db498c02f4e7ad0) - Show an error when camera permission is denied for the webcam.  Thanks @hysts!
+
+### Dependency updates
+
+- @gradio/client@2.8.0
+
 ## 0.28.5
 
 ### Dependency updates

@@ -1,5 +1,35 @@
 # @gradio/workflowcanvas
 
+## 0.16.0
+
+### Features
+
+- [#14049](https://github.com/gradio-app/gradio/pull/14049) [`c847c38`](https://github.com/gradio-app/gradio/commit/c847c385c21720a153227a876e7c335c5c427b60) - workflow: improve responsiveness.  Thanks @hannahblair!
+- [#14037](https://github.com/gradio-app/gradio/pull/14037) [`ec06278`](https://github.com/gradio-app/gradio/commit/ec06278ed72e5eb73494a9d171ca851d553dc82a) - workflow: add embedded inference token.  Thanks @hannahblair!
+- [#14066](https://github.com/gradio-app/gradio/pull/14066) [`2c85ef1`](https://github.com/gradio-app/gradio/commit/2c85ef186a65f5c503d1e1be8c5b0d7f0ba6ed1e) - workflow: use theme fonts and weights.  Thanks @hannahblair!
+
+### Fixes
+
+- [#14020](https://github.com/gradio-app/gradio/pull/14020) [`ec6658f`](https://github.com/gradio-app/gradio/commit/ec6658fe10a240751cf956fad1f50e829c12ab0a) - workflow: handle max context length exceeding canvas token limit.  Thanks @hannahblair!
+
+### Dependency updates
+
+- @gradio/client@2.9.0
+
+## 0.15.0
+
+### Features
+
+- [#14050](https://github.com/gradio-app/gradio/pull/14050) [`fda8037`](https://github.com/gradio-app/gradio/commit/fda8037b83f316454e96201dfad96e50944f8547) - Use the visitor's own HF token for run history buckets.  Thanks @dawoodkhan82!
+- [#14017](https://github.com/gradio-app/gradio/pull/14017) [`ebccfcf`](https://github.com/gradio-app/gradio/commit/ebccfcf3194dd3cd132491a6bc35968f1321611a) - workflows: handle depth estimation.  Thanks @hannahblair!
+- [#13972](https://github.com/gradio-app/gradio/pull/13972) [`d702b19`](https://github.com/gradio-app/gradio/commit/d702b19b8a6d7f2e8af6d7cd260c6e44af3e9433) - workflow: add masked setting on textboxes.  Thanks @hannahblair!
+- [#14057](https://github.com/gradio-app/gradio/pull/14057) [`ab27f92`](https://github.com/gradio-app/gradio/commit/ab27f920c293daeaec50fb1c3e21fac85e9fa308) - workflow: add 3d model node support.  Thanks @hannahblair!
+
+### Dependency updates
+
+- @gradio/client@2.8.0
+- @gradio/model3d@0.20.0
+
 ## 0.14.0
 
 ### Features

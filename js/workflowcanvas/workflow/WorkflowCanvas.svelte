@@ -12,7 +12,7 @@
 	import WorkflowHistoryPanel from "./WorkflowHistoryPanel.svelte";
 	import WorkflowHistoryConnect from "./WorkflowHistoryConnect.svelte";
 	import HfAuthControl from "./HfAuthControl.svelte";
-	import { asset_url } from "@gradio/client";
+	import { asset_url, disconnect_bucket } from "@gradio/client";
 	import type { WorkflowTemplate } from "./workflow-templates";
 	import CheckIcon from "./icons/CheckIcon.svelte";
 	import ChevronDownIcon from "./icons/ChevronDownIcon.svelte";
@@ -2188,7 +2188,9 @@
 
 		if (
 			flatView.nodes.some((n) => n.source === "space" && n.space_id) &&
-			!auth.token
+			!auth.token &&
+			!(window as { supports_zerogpu_headers?: boolean })
+				.supports_zerogpu_headers
 		) {
 			showToast(
 				"Running as guest — GPU Spaces may hit quota limits. Sign in with HuggingFace for your own compute.",
@@ -2239,6 +2241,9 @@
 						server.call_space([spaceId, endpoint, argsJson, auth.token])
 				: undefined;
 
+		const can_stream =
+			flatView.nodes.some((n) => n.source === "model" && n.model_id) &&
+			!!(await auth.inferenceToken());
 		const callModelWithToken = server?.call_model
 			? async (
 					modelId: string,
@@ -2250,7 +2255,7 @@
 						modelId,
 						pipelineTag,
 						argsJson,
-						auth.token,
+						await auth.inferenceToken(),
 						provider ?? ""
 					])
 			: undefined;
@@ -2366,14 +2371,14 @@
 			callModelWithToken,
 			fetchDatasetWithToken,
 			callFnWithToken,
-			auth.token
-				? (modelId, content, provider, signal, onChunk, params) =>
+			can_stream
+				? async (modelId, content, provider, signal, onChunk, params) =>
 						stream_text_generation({
 							modelId,
 							content,
 							provider,
 							params,
-							hfToken: auth.token,
+							hfToken: await auth.inferenceToken(),
 							signal: signal ?? undefined,
 							onChunk
 						})
@@ -3044,9 +3049,10 @@
 				class="tool-btn api-btn"
 				onclick={() => (showApiPanel = true)}
 				title="View the API for this workflow"
+				aria-label="View API"
 			>
 				<CodeIcon />
-				View API
+				<span class="tool-btn-label">View API</span>
 			</button>
 			{#if bucketId}
 				<button
@@ -3081,7 +3087,8 @@
 				<button
 					class="tool-btn get-started-btn"
 					onclick={() => (showTemplatesOverlay = true)}
-					><LayoutIcon /> Templates</button
+					aria-label="Templates"
+					><LayoutIcon /> <span class="tool-btn-label">Templates</span></button
 				>
 			{/if}
 			{#if auth.status !== "checking"}
@@ -3125,6 +3132,12 @@
 							</div>
 						{/if}
 					</div>
+				{:else if auth.embedded}
+					<span
+						class="toolbar-user-chip"
+						title="Signed in by the page this workflow is embedded in: runs use your Hugging Face account."
+						>Signed in</span
+					>
 				{:else}
 					<HfAuthControl {auth} {onSpace} onsignin={signInPreservingEdits} />
 				{/if}
@@ -3672,6 +3685,7 @@
 			workflowName={$workflow.name}
 			username={auth.user ?? ""}
 			signedIn={!!auth.token}
+			oauthAvailable={auth.oauthAvailable}
 			onsignin={auth.signIn}
 			onconnected={(id) => {
 				setBucketId(id);
@@ -3695,6 +3709,11 @@
 			onchange={() => {
 				showHistoryPanel = false;
 				showHistoryConnect = true;
+			}}
+			ondisconnect={() => {
+				setBucketId("");
+				showHistoryPanel = false;
+				void disconnect_bucket(historyRoot);
 			}}
 			onload={({
 				record_id,
@@ -4099,10 +4118,17 @@
 		flex-direction: column;
 		gap: 20px;
 		box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
-		min-width: 680px;
-		max-width: calc(100% - 48px);
-		max-height: calc(100% - 48px);
+		width: min(680px, calc(100% - 32px));
+		max-height: calc(100% - 32px);
 		overflow-y: auto;
+		box-sizing: border-box;
+	}
+
+	@media (max-width: 640px) {
+		.templates-overlay-panel {
+			padding: 16px;
+			gap: 14px;
+		}
 	}
 
 	.templates-overlay-header {
@@ -4112,9 +4138,8 @@
 	}
 
 	.templates-overlay-title {
-		font-family: "Manrope", sans-serif;
 		font-size: 14px;
-		font-weight: 700;
+		font-weight: var(--weight-semibold);
 		color: #d5d6de;
 		letter-spacing: -0.01em;
 	}

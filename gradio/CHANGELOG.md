@@ -1,5 +1,41 @@
 # gradio
 
+## 6.33.0
+
+### Features
+
+- [#14049](https://github.com/gradio-app/gradio/pull/14049) [`c847c38`](https://github.com/gradio-app/gradio/commit/c847c385c21720a153227a876e7c335c5c427b60) - workflow: improve responsiveness.  Thanks @hannahblair!
+- [#14037](https://github.com/gradio-app/gradio/pull/14037) [`ec06278`](https://github.com/gradio-app/gradio/commit/ec06278ed72e5eb73494a9d171ca851d553dc82a) - workflow: add embedded inference token.  Thanks @hannahblair!
+- [#14066](https://github.com/gradio-app/gradio/pull/14066) [`2c85ef1`](https://github.com/gradio-app/gradio/commit/2c85ef186a65f5c503d1e1be8c5b0d7f0ba6ed1e) - workflow: use theme fonts and weights.  Thanks @hannahblair!
+- [#14000](https://github.com/gradio-app/gradio/pull/14000) [`c9a6433`](https://github.com/gradio-app/gradio/commit/c9a643357c1fc43946adc57afb4d204ded5ed60e) - redact password field in run history.  Thanks @hannahblair!
+- [#14110](https://github.com/gradio-app/gradio/pull/14110) [`b6520ba`](https://github.com/gradio-app/gradio/commit/b6520bae48cb840e2f653a5a8fbfffc1a96e5ed1) - Treat requests from other sites' pages as logged out, and add trusted_origins.  Thanks @abidlabs!
+- [#14105](https://github.com/gradio-app/gradio/pull/14105) [`50ce3c8`](https://github.com/gradio-app/gradio/commit/50ce3c8a4558155472aa3b2a31145cdb547702f5) - Apply the configured timezone to "now" values in gr.DateTime.  Thanks @hysts!
+- [#14096](https://github.com/gradio-app/gradio/pull/14096) [`8129754`](https://github.com/gradio-app/gradio/commit/8129754de85689bc2f4e0ca00350a5b61461627b) - Apply file-access checks and path env vars to apps mounted with mount_gradio_app.  Thanks @dawoodkhan82!
+
+### Fixes
+
+- [#14020](https://github.com/gradio-app/gradio/pull/14020) [`ec6658f`](https://github.com/gradio-app/gradio/commit/ec6658fe10a240751cf956fad1f50e829c12ab0a) - workflow: handle max context length exceeding canvas token limit.  Thanks @hannahblair!
+- [#14106](https://github.com/gradio-app/gradio/pull/14106) [`2f710e5`](https://github.com/gradio-app/gradio/commit/2f710e59e7608cfbe13717f63a234a9cb4d9ea84) - Fix dropping an image onto an existing Image clearing it instead of replacing it.  Thanks @hysts!
+
+## 6.32.0
+
+### Features
+
+- [#14050](https://github.com/gradio-app/gradio/pull/14050) [`fda8037`](https://github.com/gradio-app/gradio/commit/fda8037b83f316454e96201dfad96e50944f8547) - Use the visitor's own HF token for run history buckets.  Thanks @dawoodkhan82!
+- [#14034](https://github.com/gradio-app/gradio/pull/14034) [`1028366`](https://github.com/gradio-app/gradio/commit/1028366300f10b26f0b54a1d6cda6d520895acbb) - Allow Pillow 13 on 6.x and keep 32-bit integer PNG output working.  Thanks @abidlabs!
+- [#14042](https://github.com/gradio-app/gradio/pull/14042) [`2f8693a`](https://github.com/gradio-app/gradio/commit/2f8693aa4a07d1ad300be5e6c28e9bf15c600f4e) - Add GitHub-installed CLI extensions.  Thanks @abidlabs!
+- [#14059](https://github.com/gradio-app/gradio/pull/14059) [`5819440`](https://github.com/gradio-app/gradio/commit/5819440d425ff73d66ec7124289322c7333e4edd) - add console forwarding for embedded apps.  Thanks @pngwn!
+- [#14017](https://github.com/gradio-app/gradio/pull/14017) [`ebccfcf`](https://github.com/gradio-app/gradio/commit/ebccfcf3194dd3cd132491a6bc35968f1321611a) - workflows: handle depth estimation.  Thanks @hannahblair!
+- [#13972](https://github.com/gradio-app/gradio/pull/13972) [`d702b19`](https://github.com/gradio-app/gradio/commit/d702b19b8a6d7f2e8af6d7cd260c6e44af3e9433) - workflow: add masked setting on textboxes.  Thanks @hannahblair!
+- [#14057](https://github.com/gradio-app/gradio/pull/14057) [`ab27f92`](https://github.com/gradio-app/gradio/commit/ab27f920c293daeaec50fb1c3e21fac85e9fa308) - workflow: add 3d model node support.  Thanks @hannahblair!
+- [#14053](https://github.com/gradio-app/gradio/pull/14053) [`29ba706`](https://github.com/gradio-app/gradio/commit/29ba706b42dd2a86079568c141e557c8b888e0c8) - Require login for the MCP server when the app uses auth, and make queued MCP calls work with auth.  Thanks @abidlabs!
+
+### Fixes
+
+- [#13991](https://github.com/gradio-app/gradio/pull/13991) [`fa3f296`](https://github.com/gradio-app/gradio/commit/fa3f29607c4b2ded9973970053af6c6b7971d9ba) - Run a deferred always_last event with its own event data.  Thanks @hysts!
+- [#14064](https://github.com/gradio-app/gradio/pull/14064) [`62e7c9e`](https://github.com/gradio-app/gradio/commit/62e7c9ebe7225ff443f2bf3138638d03c363ee4c) - Fix two Windows bugs: reused cached files deleted early, misleading reserved-port error.  Thanks @dawoodkhan82!
+- [#14027](https://github.com/gradio-app/gradio/pull/14027) [`f3bab14`](https://github.com/gradio-app/gradio/commit/f3bab14e9d5a46bb22866a3a9db498c02f4e7ad0) - Show an error when camera permission is denied for the webcam.  Thanks @hysts!
+
 ## 6.31.0
 
 ### Features
